@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-context"
+version = "0.1.0"
+description = "CLI to aggregate repo context into XML for LLMs with token counting and safety checks."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+  {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["llm", "context", "developer-tools", "cli", "xml"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+]
+
+dependencies = [
+    "click>=8.1.0",        # CLI interface
+    "pyyaml>=6.0",         # Configuration management
+    "pathspec>=0.11.0",    # robust .gitignore pattern matching
+    "tiktoken>=0.5.0",     # OpenAI token counting
+    "pyperclip>=1.8.2",    # Clipboard support
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/code-context"
+
+[project.scripts]
+# This registers the 'ctx' command to run the 'main' function in src/code_context/cli.py
+ctx = "code_context.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

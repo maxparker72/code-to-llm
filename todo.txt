@@ -1,0 +1,6 @@
+tests:
+max context length
+max file size
+ignoring file priority correctly
+errors vs warnings when generating
+specific encoding allow/disallow
